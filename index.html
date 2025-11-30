@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>날씨 예보 웹사이트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ 날씨 예보</h1>
+            <p>전 세계 도시의 날씨를 확인하세요</p>
+        </header>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="도시 이름을 입력하세요 (예: Seoul)"
+                autocomplete="off"
+            >
+            <button id="searchBtn">검색</button>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="weatherInfo" class="weather-info">
+            <div class="current-weather">
+                <div class="weather-icon" id="weatherIcon">
+                    <span id="icon">☀️</span>
+                </div>
+                <div class="weather-details">
+                    <h2 id="cityName">도시명</h2>
+                    <div class="temperature">
+                        <span id="temp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p id="description">날씨 상태</p>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                <div class="info-item">
+                    <span class="info-label">습도</span>
+                    <span class="info-value" id="humidity">--%</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">풍속</span>
+                    <span class="info-value" id="windSpeed">-- m/s</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">체감온도</span>
+                    <span class="info-value" id="feelsLike">--°C</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="forecast" class="forecast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

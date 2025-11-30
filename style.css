@@ -1,0 +1,285 @@
+/* 초기화 및 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 컨테이너 - Mobile First (최소 375px) */
+.container {
+    width: 100%;
+    max-width: 375px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+}
+
+/* 헤더 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 검색 박스 */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#cityInput {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#cityInput:focus {
+    border-color: #667eea;
+}
+
+#searchBtn {
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#searchBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#searchBtn:active {
+    transform: translateY(0);
+}
+
+/* 에러 메시지 */
+.error-message {
+    display: none;
+    background: #ff6b6b;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.error-message.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 날씨 정보 */
+.weather-info {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.weather-info.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.current-weather {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-radius: 16px;
+}
+
+.weather-icon #icon {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+#cityName {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.temperature {
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+    margin: 10px 0;
+}
+
+.unit {
+    font-size: 32px;
+}
+
+#description {
+    font-size: 18px;
+    color: #666;
+    text-transform: capitalize;
+}
+
+/* 추가 정보 */
+.additional-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.info-value {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 예보 컨테이너 */
+.forecast-container {
+    display: none;
+}
+
+.forecast-container.show {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    animation: fadeIn 0.5s ease 0.2s both;
+}
+
+.forecast-item {
+    background: #f8f9fa;
+    padding: 15px 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.forecast-date {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.forecast-icon {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.forecast-temp {
+    font-size: 18px;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* 태블릿 반응형 (768px 이상) */
+@media (min-width: 768px) {
+    .container {
+        max-width: 600px;
+        padding: 40px 30px;
+    }
+
+    header h1 {
+        font-size: 40px;
+    }
+
+    .temperature {
+        font-size: 64px;
+    }
+
+    .forecast-container.show {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* PC 반응형 (1024px 이상) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 800px;
+        padding: 50px 40px;
+    }
+
+    .search-box {
+        max-width: 500px;
+        margin: 0 auto 30px;
+    }
+
+    .current-weather {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        text-align: left;
+    }
+
+    .weather-icon {
+        flex-shrink: 0;
+    }
+
+    .additional-info {
+        max-width: 600px;
+        margin: 0 auto 30px;
+    }
+}
